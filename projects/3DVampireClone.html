@@ -97,6 +97,7 @@
                                             class UProgressionMessageSubsystem* ProgressRadio = nullptr;
                                             class UCombatMessageSubsystem* CombatRadio = nullptr;
 
+                                            ////The ism is now defined within the uworldsubsystem
                                             UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
                                             UInstancedStaticMeshComponent* ISMComponent;
 
@@ -107,6 +108,7 @@
                                             TArray<FVector> _EnemyPosition;
                                             TArray<FVector> _EnemyVelocity;
                                             TArray<FVector> _EnemyScale;
+                                            TArray<FVector> _EnemyPushOffset;
                                             TArray<float> _speed;
                                             TArray<float> _damage;
                                             TArray<float> _health;
@@ -125,54 +127,99 @@
                             <figure class="figure w-100">
                                 <div class="bg-dark text-light p-3 rounded shadow-sm text-start">
                                     <pre class="m-0"><code class="language-cpp">
-                                        int ASwarmManager::GetClosestEnemyIndex(const FVector& Location)
+                                        FSwarmClosestData UCombatMessageSubsystem::GetClosestSwarm(FVector location, const FSwarmClosestData& enemyData)
                                         {
-                                            TRACE_CPUPROFILER_EVENT_SCOPE(Swarm_GetClosestEnemyIndex);
-                                            int closestEnemyIndex = CheckClosestGrid(Location);
-                                            if (closestEnemyIndex != -1) { return closestEnemyIndex; }
-                                            int minDistance = INT_MAX;
-                                            for (int i = 0; i < _aliveEnemiesCount; i++)
-                                            {
-                                                int distance = FVector::DistSquared(_EnemyPosition[i], Location);
-                                                if (distance < minDistance)
-                                                {
-                                                    minDistance = distance;
-                                                    closestEnemyIndex = i;
-                                                }
-                                            }
-                                            return closestEnemyIndex;
+	                                        TRACE_CPUPROFILER_EVENT_SCOPE(Swarm_GetClosestEnemyIndex);
+	                                        FSwarmClosestData closestData = CheckClosestGrid(location, enemyData);
+	                                        if (closestData.swarmEnemyPos != -1 || enemyData.swarmCombatPos != -1) { return closestData; }
+
+	                                        float closest = FLT_MAX;
+	                                        for (size_t i = 0; i < _swarm.Num(); i++)
+	                                        {
+		                                        FSwarmClosestData checkThisData = _swarm[i]->GetClosestEnemyIndex(location);
+		                                        if (checkThisData.swarmDistance == -1) { continue; }
+
+		                                        if (checkThisData.swarmDistance < closest) {
+			                                        closestData = checkThisData;
+			                                        closestData.swarmCombatPos = i;
+			                                        closest = checkThisData.swarmDistance;
+		                                        }
+	                                        }
+
+	                                        return closestData;
                                         }
 
-                                        int ASwarmManager::CheckClosestGrid(const FVector& Location)
+                                        FSwarmClosestData UCombatMessageSubsystem::CheckClosestGrid(const FVector& Location, const FSwarmClosestData& enemyData)
                                         {
-                                            int index = CalculateHitZone(Location);
-                                            if (spatialGrid[index].Num() == 0) { return -1; }
-                                            int closestEnemyIndex = -1;
-                                            int minDistance = INT_MAX;
-                                            for (int i = -1; i <= 1; i++)
-                                            {
-                                                for (int j = -1; j <= 1; j++)
-                                                {
-                                                    int pos = (index + i) + (j * hitZoneDepth);
-                                                    if (pos < 0 || pos >= spatialGrid.Num()) { continue; }	
-                                                    for (int k = 0; k < spatialGrid[pos].Num(); k++)
-                                                    {
-                                                        int enemyIndex = spatialGrid[pos][k];
-                                                        int distance = FVector::DistSquared(_EnemyPosition[enemyIndex], Location);
-                                                        if (distance < minDistance)
-                                                        {
-                                                            minDistance = distance;
-                                                            closestEnemyIndex = enemyIndex;
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                            return closestEnemyIndex;
+	                                        FSwarmClosestData closestData;
+	                                        if (spatialGrid.Num() == 0) { return closestData; }
+
+	                                        int index = CalculateHitZone(Location, *GetPlayerPosition());
+	                                        int centerX = index % hitZoneDepth;
+	                                        int centerY = index / hitZoneDepth;
+	                                        float minDistance = FLT_MAX;
+
+	                                        for (int i = -1; i <= 1; i++)
+	                                        {
+		                                        for (int j = -1; j <= 1; j++)
+		                                        {
+			                                        int checkX = centerX + i;
+			                                        int checkY = centerY + j;
+			                                        if (checkX < 0 || checkX >= hitZoneDepth || checkY < 0 || checkY >= hitZoneDepth) { continue; }
+
+			                                        int pos = checkX + (checkY * hitZoneDepth);
+			                                        for (int k = 0; k < spatialGrid[pos].Num(); k++)
+			                                        {
+				                                        if (spatialGrid[pos].Num() == 0) { continue; }
+				                                        if (spatialGrid[pos][k] == enemyData) { continue; }
+
+				                                        int enemyIndex = spatialGrid[pos][k].swarmEnemyPos;
+				                                        int swarmIndex = spatialGrid[pos][k].swarmCombatPos;
+				                                        FVector enemyPos = spatialGrid[pos][k].enemyPos;//_swarm[swarmIndex]->GetEnemyPosition(enemyIndex);
+				                                        float distance = FVector::DistSquared(enemyPos, Location);
+				                                        if (distance < minDistance)
+				                                        {
+					                                        closestData.enemyPos = enemyPos;
+					                                        closestData.enemyScale = spatialGrid[pos][k].enemyScale;//_swarm[swarmIndex]->GetEnemyScale(enemyIndex);
+					                                        closestData.swarmEnemyPos = enemyIndex;
+					                                        closestData.swarmCombatPos = swarmIndex;
+					                                        closestData.swarmDistance = distance;
+					                                        minDistance = distance;
+				                                        }
+			                                        }
+		                                        }
+	                                        }
+
+	                                        return closestData;
+                                        }
+
+                                        FSwarmClosestData ASwarmManager::GetClosestEnemyIndex(const FVector& Location, FSwarmPosData enemyData)
+                                        {
+	                                        FSwarmClosestData closestData;
+	                                        float minDistance = FLT_MAX;
+
+	                                        for (int i = 0; i < _aliveEnemiesCount; i++)
+	                                        {
+		                                        if (enemyData.swarmCombatPos == CombatSwarmPosition && enemyData.swarmEnemyPos == i) { continue; }
+
+		                                        float distance = FVector::DistSquared(_EnemyPosition[i], Location);
+		                                        if (distance < minDistance)
+		                                        {
+			                                        minDistance = distance;
+			                                        closestData.enemyPos = _EnemyPosition[i];
+			                                        closestData.enemyScale = _EnemyScale[i];
+			                                        closestData.swarmEnemyPos = i;
+			                                        closestData.swarmCombatPos = CombatSwarmPosition;
+			                                        closestData.swarmDistance = distance;
+		                                        }
+	                                        }
+
+	                                        return closestData;
                                         }
                                     </code></pre>
                                 </div>
                                 <figcaption class="figure-caption text-center mt-2">
-                                    <strong>O(1) Spatial Hashing & SoA Lookup:</strong> The weapon targeting pipeline bypasses standard collision physics entirely. By querying a 3x3 grid of discrete memory buckets, the engine isolates valid targets and uses lightweight integer IDs to index directly into the <code>_EnemyPosition</code> flat array. This localized memory access, combined with squared-distance math, removes L1 cache misses and trigonometry.
+                                    <strong>O(1) Spatial Hashing & SoA Lookup:</strong> The weapon targeting pipeline bypasses standard collision physics entirely. By querying a 3x3 grid of discrete memory buckets, the engine isolates valid targets and uses lightweight integer IDs to index directly into the <code>_EnemyPosition</code> flat array. This localized memory access removes L1 cache misses.
                             </figure>
                         </div>
 
