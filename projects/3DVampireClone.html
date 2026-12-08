@@ -78,7 +78,7 @@
                                     <li><strong>Features:</strong> Data-Oriented Swarm Architecture, Batched ISM Rendering & Event-Driven UI</li>
                                 </ul>
                             </div>
-                            
+
                             <div class="d-flex flex-wrap gap-2">
                                 <a href="https://github.com/Joel-Creates-Games/VampireClone" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm">
                                     View C++ Source Code ↗
@@ -271,6 +271,53 @@
                         <div class="mb-4">
                             <video autoplay loop muted playsinline controls class="w-100 rounded shadow-sm border">
                                 <source src="../assets/DOD Optimisation.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+
+                        <div class="col-12 mb-4">
+                            <figure class="figure w-100">
+                                <div class="bg-dark text-light p-3 rounded shadow-sm text-start">
+                                    <pre class="m-0"><code class="language-cpp">
+                                        void ASpringySwarmManager::ControlEnemy(float DeltaTime)
+                                        {
+                                            FVector* playerPos = CombatRadio->GetPlayerPosition();
+                                            const float DampingFactor = FMath::Max(0.0f, 1.0f - Damping * DeltaTime);
+                                            const float Time = GetWorld()->GetTimeSeconds();
+
+                                            ParallelFor(_aliveEnemiesCount, [&](int32 i)
+                                            {
+                                            FVector EnemyDirection = *playerPos - _EnemyPosition[i];
+                                            EnemyDirection.Z = 0.0f;
+
+                                            _EnemyDirection[i] = EnemyDirection.GetSafeNormal();
+
+                                            FVector BasePull = _EnemyDirection[i] * minForce;
+                                            EnemyDirection = EnemyDirection.GetClampedToMaxSize(1000.0f);
+                                            FVector Spring = EnemyDirection * stiffness;
+
+                                            _EnemyVelocity[i] = (_EnemyVelocity[i] * DampingFactor) + (BasePull + Spring) * DeltaTime;
+                                            _EnemyVelocity[i] = _EnemyVelocity[i].GetClampedToMaxSize2D(_speed[i]);
+
+                                            float Phase = (Time * 18.0f) + (i * 1.7f);
+                                            FVector BuzzVelocity(FMath::Cos(Phase), FMath::Sin(Phase * 1.3f), 0.0f);
+                                            BuzzVelocity *= 600.0f;
+                                            CheckEnemyOverlap(i);
+                                            _EnemyPosition[i] += (_EnemyVelocity[i] + _EnemyPushOffset[i] + BuzzVelocity) * DeltaTime;
+                                            _EnemyPushOffset[i] = FVector::ZeroVector;
+                                            });
+                                        }
+                                    </code></pre>
+                                </div>
+                                <figcaption class="figure-caption text-center mt-2">
+                                    <strong>Lock-Free Multithreaded Movement &amp; Crowd Separation:</strong> Shared world state is cached once before Unreal's <code>ParallelFor</code> splits spring steering, procedural buzzing, and <code>CheckEnemyOverlap</code> separation across all CPU cores. Because each worker thread reads from a spatial grid snapshot and writes to its own SoA array index, the entire pass scales across threads with zero mutexes or race conditions.
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="mb-4">
+                            <video autoplay loop muted playsinline controls class="w-100 rounded shadow-sm border">
+                                <source src="../assets/DOD Multiple Enemy Swarms and Parallel For.mp4" type="video/mp4">
                                 Your browser does not support the video tag.
                             </video>
                         </div>
