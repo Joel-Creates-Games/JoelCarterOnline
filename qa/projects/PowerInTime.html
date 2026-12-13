@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="robots" content="noindex, nofollow" />
+
+        <title>Power In Time | Joel Carter — Manual Games QA</title>
+        <meta name="description" content="Manual QA, movement state verification, and WebGL browser testing for Power In Time, a playable 2.5D Unity platformer prototype." />
+
+        <!-- Open Graph / LinkedIn / Discord -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://joelcarter.online/qa/projects/PowerInTime.html" />
+        <meta property="og:title" content="Power In Time | Joel Carter — Manual Games QA" />
+        <meta property="og:description" content="Manual QA, movement state verification, and WebGL browser testing for Power In Time, a playable 2.5D Unity platformer prototype." />
+        <meta property="og:image" content="https://joelcarter.online/assets/PowerInTime.PNG" />
+
+        <!-- Force Small Thumbnail -->
+        <meta name="twitter:card" content="summary" />
+
+        <link rel="icon" type="image/x-icon" href="../../assets/PowerInTime.PNG" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="../../css/styles.css" rel="stylesheet" />
+        <script defer src="https://stats.joelcarter.online/script.js" data-website-id="1bd96226-c548-45fa-8379-1d73367f45cd" data-host-url="https://stats.joelcarter.online"></script>
+    </head>
+    <body>
+        <!-- Responsive navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-lg-5">
+                <a class="navbar-brand" href="../projects.html">Joel Carter</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../aboutme.html">About Me</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="../projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../contactdetails.html">Contact Details</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Header -->
+        <header class="py-5 bg-light">
+            <div class="container px-lg-5 text-center">
+                <h1 class="display-5 fw-bold">Power In Time</h1>
+                <p class="fs-5 text-muted mb-0">Playable 2.5D Unity WebGL prototype • Movement, hitbox &amp; browser testing</p>
+            </div>
+        </header>
+
+        <!-- Project Content -->
+        <section class="py-5">
+            <div class="container px-lg-5">
+                <div class="p-4 bg-white rounded-3 shadow-sm mb-4">
+                    <p class="fs-5">
+                        Power In Time is a playable 2.5D platformer prototype built in Unity and deployed to WebGL. Testing centred on tight character responsiveness, collider transitions under confined geometry, animation alignment, and reliable input handling inside the browser.
+                    </p>
+
+                    <hr />
+
+                    <h5 class="fw-bold mt-4 mb-3">QA &amp; Testing Focus</h5>
+                    <ul class="fs-5 mb-4">
+                        <li class="mb-2"><strong>Roll Hitbox &amp; Ceiling Clearance:</strong> Stress-tested standing-to-roll collider swaps, wall-bounce direction flips, and low-ceiling checks to make sure rolling under tight spaces wouldn't clip into geometry or trap the player.</li>
+                        <li class="mb-2"><strong>Movement Chaining &amp; Animation States:</strong> Verified transitions between sprinting, rolling, wall-sliding, wall-jumping, attacking, and orb interaction to catch stuck states or mismatched sprite animations.</li>
+                        <li class="mb-2"><strong>WebGL Browser Compatibility:</strong> Tested keyboard responsiveness, fullscreen toggling, and frame stability directly across browser builds.</li>
+                    </ul>
+
+                    <!-- Project Links -->
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#play-game" class="btn btn-primary fw-bold px-4 py-2">
+                            Play WebGL Build
+                        </a>
+                        <a href="../projects.html" class="btn btn-outline-secondary px-4 py-2">
+                            Back to Projects
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Showcase Video -->
+                <div class="p-4 bg-white rounded-3 shadow-sm mb-4">
+                    <h5 class="fw-bold mb-3">Character Movement &amp; Animation Verification</h5>
+                    <video autoplay loop muted playsinline controls class="w-100 rounded border mb-2">
+                        <source src="../../assets/PowerInTimeShowcase.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
+                    <p class="text-muted small mb-0 text-center">
+                        Testing movement flow, roll hitbox changes, wall-sliding, and sprite animation transitions across different terrain boundaries.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Playable WebGL Section -->
+        <section id="play-game" class="game-section">
+            <h2>Play the Game</h2>
+            <p class="text-muted mb-4">
+                <strong>Browser Note:</strong> For the best experience, scroll to the bottom of the Unity window and click the fullscreen icon. Press <kbd>ESC</kbd> to exit.
+            </p>
+            <div class="col-md-6 mb-4">
+                <h4 class="fs-6 fw-bold text-uppercase text-primary mb-3">Controls</h4>
+                <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
+                    <li><kbd>A</kbd> <kbd>D</kbd> — Move</li>
+                    <li><kbd>Space</kbd> — Jump <span class="text-muted">(Jump off a wall to wall-jump)</span></li>
+                    <li><kbd>Shift</kbd> — Sprint</li>
+                    <li><kbd>Ctrl</kbd> — Roll</li>
+                    <li><kbd>LMB</kbd> — Attack</li>
+                    <li><kbd>F</kbd> — Interact <span class="text-muted">(with the orb)</span></li>
+                    <li>Run into a wall — Wall Slide</li>
+                </ul>
+            </div>
+            <div class="game-wrapper">
+                <iframe 
+                    src="../../projects/glbuilds/powerInTimeGl/index.html" 
+                    title="Power In Time — Unity WebGL Build"
+                    allow="fullscreen; gamepad; autoplay" 
+                    allowfullscreen="true"
+                    scrolling="no"
+                    frameborder="0"
+                    style="border: none;"
+                    loading="lazy">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-5 bg-dark">
+            <div class="container text-center">
+                <div class="mb-3">
+                    <a href="mailto:itsjoelcarter@gmail.com" class="text-decoration-none text-white mx-3 fw-bold">itsjoelcarter@gmail.com</a>
+                </div>
+                <p class="m-0 text-white">&copy; 2025 - 2026 Joel Carter. All rights reserved</p>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../../js/scripts.js"></script>
+    </body>
+</html>

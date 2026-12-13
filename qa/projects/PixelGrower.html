@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="robots" content="noindex, nofollow" />
+
+        <title>Pixel Grower | Joel Carter — Manual Games QA</title>
+        <meta name="description" content="Manual QA, input boundary testing, and WebGL browser verification for Pixel Grower, a playable Unity farming prototype." />
+
+        <!-- Open Graph / LinkedIn / Discord -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://joelcarter.online/qa/projects/PixelGrower.html" />
+        <meta property="og:title" content="Pixel Grower | Joel Carter — Manual Games QA" />
+        <meta property="og:description" content="Manual QA, input boundary testing, and WebGL browser verification for Pixel Grower, a playable Unity farming prototype." />
+        <meta property="og:image" content="https://joelcarter.online/assets/PixelGrower.png" />
+
+        <!-- Force Small Thumbnail -->
+        <meta name="twitter:card" content="summary" />
+
+        <link rel="icon" type="image/x-icon" href="../../assets/PowerInTime.PNG" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="../../css/styles.css" rel="stylesheet" />
+        <script defer src="https://stats.joelcarter.online/script.js" data-website-id="1bd96226-c548-45fa-8379-1d73367f45cd" data-host-url="https://stats.joelcarter.online"></script>
+    </head>
+    <body>
+        <!-- Responsive navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container px-lg-5">
+                <a class="navbar-brand" href="../projects.html">Joel Carter</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../aboutme.html">About Me</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="../projects.html">Projects</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../contactdetails.html">Contact Details</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Header -->
+        <header class="py-5 bg-light">
+            <div class="container px-lg-5 text-center">
+                <h1 class="display-5 fw-bold">Pixel Grower</h1>
+                <p class="fs-5 text-muted mb-0">2-week playable Unity prototype • Input boundary, economy &amp; WebGL testing</p>
+            </div>
+        </header>
+
+        <!-- Project Content -->
+        <section class="py-5">
+            <div class="container px-lg-5">
+                <div class="p-4 bg-white rounded-3 shadow-sm mb-4">
+                    <p class="fs-5">
+                        Pixel Grower is a 2-week Unity prototype where you manage a floating island farm, buy seeds, harvest flowers for gold, and upload custom images that bloom across the island as a 32x32 living pixel grid. Testing focused heavily on unpredictable user file uploads, core economy loops, and keeping controls consistent between standalone PC and WebGL builds.
+                    </p>
+
+                    <hr />
+
+                    <h5 class="fw-bold mt-4 mb-3">QA &amp; Testing Focus</h5>
+                    <ul class="fs-5 mb-4">
+                        <li class="mb-2"><strong>Image Upload &amp; Boundary Testing:</strong> Tested custom image uploads across varying resolutions and aspect ratios, checking null/cancelled file selections and verifying that 32x32 downsampled colours mapped accurately onto the 3D flower grid.</li>
+                        <li class="mb-2"><strong>Economy &amp; Growth Loop Checks:</strong> Verified starting gold balance, seed stand purchases, throwing/planting inputs, full growth timers, and harvest payouts to make sure players couldn't soft-lock their economy or double-harvest.</li>
+                        <li class="mb-2"><strong>Camera Modes &amp; Build Parity:</strong> Tested transitions between standard third-person movement, free-look, and Free-Cam mode (ascend/descend limits), alongside file upload behaviour across standalone and WebGL browser builds.</li>
+                    </ul>
+
+                    <!-- Project Links -->
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="#play-game" class="btn btn-primary fw-bold px-4 py-2">
+                            Play WebGL Build
+                        </a>
+                        <a href="https://flubber914.itch.io/pixel-grower" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary px-4 py-2">
+                            Download Standalone (Itch.io)
+                        </a>
+                        <a href="../projects.html" class="btn btn-outline-secondary px-4 py-2">
+                            Back to Projects
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Showcase Video -->
+                <div class="p-4 bg-white rounded-3 shadow-sm">
+                    <h5 class="fw-bold mb-3">Image Mapping &amp; Gameplay Loop Verification</h5>
+                    <video autoplay loop muted playsinline controls class="w-100 rounded border mb-2">
+                        <source src="../../assets/PixelGrowerShowcase.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
+                    <p class="text-muted small mb-0 text-center">
+                        Verifying custom image upload previews, 32x32 colour extraction onto the island grid, seed planting, and flower harvesting flow.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Playable WebGL Section -->
+        <section id="play-game" class="game-section py-5 text-center bg-dark text-white">
+            <div class="container px-lg-5">
+                <h2 class="mb-4">Play the Game</h2>
+                <div class="row g-4 mb-4 text-start justify-content-center">
+                    <div class="col-md-5">
+                        <h4 class="fs-6 fw-bold text-uppercase text-primary mb-3">Controls</h4>
+                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2 small">
+                            <li><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> — Move character</li>
+                            <li><kbd>Hold RMB</kbd> — Free look camera</li>
+                            <li><kbd>RMB + LMB</kbd> — Throw / Plant seed</li>
+                            <li><kbd>E</kbd> — Buy seed (at stand)</li>
+                            <li><kbd>Space</kbd> — Jump</li>
+                            <li><kbd>LMB</kbd> — Harvest fully grown flowers</li>
+                            <li><kbd>Q</kbd> — Toggle Free-Cam mode <span class="text-white-50">(Ascend: <kbd>Space</kbd> | Descend: <kbd>LCtrl</kbd>)</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-md-5">
+                        <h4 class="fs-6 fw-bold text-uppercase text-primary mb-3">Gameplay Loop</h4>
+                        <ol class="small text-white-50 ps-3 mb-0 d-flex flex-column gap-2">
+                            <li>Start with <strong class="text-white">50 Gold</strong> in your inventory.</li>
+                            <li>Upload any custom image via the in-game UI.</li>
+                            <li>Purchase seeds and sow them across the island.</li>
+                            <li>Wait for growth cycles to complete, then harvest for profit.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="game-wrapper mx-auto">
+                    <iframe 
+                        src="../../projects/glbuilds/pixelGrowerGl/index.html" 
+                        title="Pixel Grower — Unity WebGL Build"
+                        allow="fullscreen; gamepad; autoplay" 
+                        allowfullscreen
+                        scrolling="no"
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-5 bg-dark border-top border-secondary">
+            <div class="container text-center">
+                <div class="mb-3">
+                    <a href="mailto:itsjoelcarter@gmail.com" class="text-decoration-none text-white mx-3 fw-bold">itsjoelcarter@gmail.com</a>
+                </div>
+                <p class="m-0 text-white">&copy; 2025 - 2026 Joel Carter. All rights reserved</p>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../../js/scripts.js"></script>
+    </body>
+</html>
