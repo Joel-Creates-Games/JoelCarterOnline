@@ -82,6 +82,58 @@
                     </div>
                 </div>
 
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <span class="badge bg-dark me-2">BUG-001</span>
+                            <strong>[Input / Movement] Jump inputs intermittently fail to trigger while moving and changing directions</strong>
+                        </div>
+                        <div>
+                            <span class="badge bg-info text-dark">Severity: Minor</span>
+                            <span class="badge bg-warning text-dark">Priority: Medium</span>
+                            <span class="badge bg-secondary">Repro: 5/5 (100%)</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">
+                            <strong>Project:</strong> PixelGrower &nbsp;|&nbsp;
+                            <strong>Platform:</strong> Windows x64 &nbsp;|&nbsp;
+                            <strong>Input:</strong> Keyboard &amp; Mouse
+                        </p>
+
+                        <h6 class="fw-bold">Steps to Reproduce</h6>
+                        <ol class="mb-3">
+                            <li>Launch <strong>PixelGrower</strong> and load into the main farm area.</li>
+                            <li>Hold <strong>W</strong>, <strong>A</strong>, <strong>S</strong>, or <strong>D</strong> to move the character continuously across the ground.</li>
+                            <li>Repeatedly press <strong>Spacebar</strong> to chain jumps while switching movement directions.</li>
+                        </ol>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light border rounded h-100">
+                                    <h6 class="fw-bold text-danger mb-1">Actual Result</h6>
+                                    <p class="mb-0 small">After an initial jump, subsequent Spacebar inputs are intermittently dropped while moving or changing directions, leaving the character grounded despite registered key presses.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light border rounded h-100">
+                                    <h6 class="fw-bold text-success mb-1">Expected Result</h6>
+                                    <p class="mb-0 small">Each grounded Spacebar press triggers a consistent jump regardless of active directional inputs or movement transitions.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="small text-muted mb-3">
+                            <strong>Notes:</strong> On-screen input capture confirms <code>Spacebar</code> and <code>WASD</code> register simultaneously at the OS level, ruling out hardware key ghosting and pointing toward ground-check or animation state transition handling.
+                        </p>
+
+                        <h6 class="fw-bold">Evidence</h6>
+                        <video class="w-100 rounded border" controls muted loop playsinline preload="metadata">
+                            <source src="../../assets/QA_PixelGrowers.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+
                 <!-- Showcase Video -->
                 <div class="p-4 bg-white rounded-3 shadow-sm">
                     <h5 class="fw-bold mb-3">Image Mapping &amp; Gameplay Loop Verification</h5>
