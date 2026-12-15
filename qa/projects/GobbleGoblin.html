@@ -94,6 +94,57 @@
                     </p>
                 </div>
             </div>
+            <div class="card shadow-sm mb-4">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge bg-dark me-2">BUG-002</span>
+                        <strong>[UI / Input] Fruit tile starts pre-selected immediately after clicking Start Game</strong>
+                    </div>
+                    <div>
+                        <span class="badge bg-info text-dark">Severity: Minor</span>
+                        <span class="badge bg-warning text-dark">Priority: Medium</span>
+                        <span class="badge bg-secondary">Repro: 5/5 (100%)</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-3">
+                        <strong>Project:</strong> Gobble Goblin &nbsp;|&nbsp;
+                        <strong>Platform:</strong> Windows x64 &nbsp;|&nbsp;
+                        <strong>Input:</strong> Mouse &amp; Keyboard
+                    </p>
+
+                    <h6 class="fw-bold">Steps to Reproduce</h6>
+                    <ol class="mb-3">
+                        <li>Launch <strong>Gobble Goblin</strong> to the Main Menu.</li>
+                        <li>Left-click <strong>Start Game</strong> once and release the mouse button without clicking anywhere on the board.</li>
+                        <li>Inspect the fruit tiles beneath the cursor's starting position (lower-left quadrant), then click <strong>EAT</strong>.</li>
+                    </ol>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded h-100">
+                                <h6 class="fw-bold text-danger mb-1">Actual Result</h6>
+                                <p class="mb-0 small">A fruit tile beneath the previous Start Game button position (Row 7, Col 3) loads already darkened/selected on frame one, interfering with initial chain selection and scoring +1 if EAT is pressed.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded h-100">
+                                <h6 class="fw-bold text-success mb-1">Expected Result</h6>
+                                <p class="mb-0 small">The 2D fruit board initializes with zero tiles selected, and menu button clicks do not carry over into gameplay input.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="small text-muted mb-3">
+                        <strong>Notes:</strong> Input overlay confirms a single <code>LMB</code> click on Start Game triggers the selection, pointing to an unconsumed UI click-through event on scene transition. Verify the <code>5/5</code> repro rate across fresh launches before publishing.
+                    </p>
+
+                    <h6 class="fw-bold">Evidence</h6>
+                    <video class="w-100 rounded border" controls muted loop playsinline preload="metadata">
+                        <source src="../../assets/QA_GobbleGoblin.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
         </section>
 
         <!-- Playable WebGL Section -->
