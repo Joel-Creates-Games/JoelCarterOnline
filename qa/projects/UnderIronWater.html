@@ -103,6 +103,57 @@
                     </p>
                 </div>
             </div>
+            <div class="card shadow-sm mb-4">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge bg-dark me-2">BUG-005</span>
+                        <strong>[Level Geometry / Collision] Oversized wall collider protrudes into arched doorway, blocking player passage</strong>
+                    </div>
+                    <div>
+                        <span class="badge bg-info text-dark">Severity: Minor</span>
+                        <span class="badge bg-warning text-dark">Priority: Medium</span>
+                        <span class="badge bg-secondary">Repro: 5/5 (100%)</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-3">
+                        <strong>Project:</strong> Under Iron Water &nbsp;|&nbsp;
+                        <strong>Platform:</strong> Windows x64 &nbsp;|&nbsp;
+                        <strong>Input:</strong> Keyboard &amp; Mouse
+                    </p>
+
+                    <h6 class="fw-bold">Steps to Reproduce</h6>
+                    <ol class="mb-3">
+                        <li>Walk down the corridor and turn right toward the arched doorway leading into the crypt room.</li>
+                        <li>Approach the left side of the open archway where clear floor space is visible past the doorframe.</li>
+                        <li>Hold <strong>W</strong> to walk forward through the doorway into the room.</li>
+                    </ol>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded h-100">
+                                <h6 class="fw-bold text-danger mb-1">Actual Result</h6>
+                                <p class="mb-0 small">Forward movement stops dead against an invisible collision boundary protruding into the doorway. The walk-cycle weapon bob keeps playing, forcing the player to shift further toward the centre to pass through.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded h-100">
+                                <h6 class="fw-bold text-success mb-1">Expected Result</h6>
+                                <p class="mb-0 small">Doorway collision aligns flush with the visible archway mesh so the player moves cleanly through the entire open threshold without snagging.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="small text-muted mb-3">
+                        <strong>Notes:</strong> Looking down at the floor confirms visual clearance between the character and the doorframe mesh. Caused by a simplified primitive wall collider overhanging the opening rather than matching the archway bounds.
+                    </p>
+
+                    <h6 class="fw-bold">Evidence</h6>
+                    <video class="w-100 rounded border" controls muted loop playsinline preload="metadata">
+                        <source src="../../assets/QA_UnderIronWater.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
         </section>
 
         <!-- Footer -->
