@@ -91,6 +91,57 @@
                     </p>
                 </div>
             </div>
+            <div class="card shadow-sm mb-4">
+                <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge bg-dark me-2">BUG-003</span>
+                        <strong>[AI / Animation] Enemy skips death animation and walks off-screen when killed while retreating</strong>
+                    </div>
+                    <div>
+                        <span class="badge bg-info text-dark">Severity: Minor</span>
+                        <span class="badge bg-warning text-dark">Priority: Medium</span>
+                        <span class="badge bg-secondary">Repro: 5/5 (100%)</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="small text-muted mb-3">
+                        <strong>Project:</strong> [Game Title] &nbsp;|&nbsp;
+                        <strong>Platform:</strong> Windows x64 &nbsp;|&nbsp;
+                        <strong>Input:</strong> Keyboard &amp; Mouse
+                    </p>
+
+                    <h6 class="fw-bold">Steps to Reproduce</h6>
+                    <ol class="mb-3">
+                        <li>Approach the swordsman enemy on the right platform, then jump back across the gap to lure him to the ledge.</li>
+                        <li>Jump back onto his platform as he reaches the ledge and turns to run right.</li>
+                        <li>Land behind him and deliver a lethal <strong>LMB</strong> axe attack while he is still retreating.</li>
+                    </ol>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded h-100">
+                                <h6 class="fw-bold text-danger mb-1">Actual Result</h6>
+                                <p class="mb-0 small">The lethal hit registers, but the enemy stays upright, skips his death animation, and walks off the right edge of the screen.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded h-100">
+                                <h6 class="fw-bold text-success mb-1">Expected Result</h6>
+                                <p class="mb-0 small">A lethal hit overrides active movement states, plays the death animation immediately, and despawns the enemy in place.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="small text-muted mb-3">
+                        <strong>Notes:</strong> Input capture confirms the <code>LMB</code> hit connects mid-retreat, pointing to an AI state-machine transition issue where the active movement state overrides the death trigger.
+                    </p>
+
+                    <h6 class="fw-bold">Evidence</h6>
+                    <video class="w-100 rounded border" controls muted loop playsinline preload="metadata">
+                        <source src="../../assets/QA_PowerInTime.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
         </section>
 
         <!-- Playable WebGL Section -->
